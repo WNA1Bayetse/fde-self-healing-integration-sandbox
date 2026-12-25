@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-25T20:42:42Z",
+  "source_file": "data/legacy_orders.csv",
+  "summary": {
+    "total_input_rows": 19,
+    "accepted_rows": 6,
+    "duplicate_rows": 2,
+    "dlq_rows": 11,
+    "orders_ingested": 5,
+    "orders_already_existed": 0,
+    "orders_quarantined": 1,
+    "errors_by_code": {
+      "INVALID_AMOUNT": 1,
+      "INVALID_QUANTITY": 1,
+      "INVALID_TIMESTAMP": 2,
+      "MISSING_ID": 3,
+      "NEGATIVE_AMOUNT": 2,
+      "TOTAL_MISMATCH": 2
+    }
+  },
+  "records": [
+    {
+      "row_number": 9,
+      "order_id": "NULL",
+      "stage": "parse",
+      "error_code": "MISSING_ID",
+      "reason": "order_id is missing or sentinel value ('NULL')",
+      "raw_row": {
+        "order_id": "NULL",
+        "customer_id": "CUST-06",
+        "order_date": "2025-04-02T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "50.00",
+        "sku": "SKU-G",
+        "item_name": "Ghost Item",
+        "qty": "1",
+        "unit_price": "50.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 10,
+      "order_id": "ORD-1006",
+      "stage": "parse",
+      "error_code": "MISSING_ID",
+      "reason": "customer_id is missing or sentinel value ('   ')",
+      "raw_row": {
+        "order_id": "ORD-1006",
+        "customer_id": "   ",
+        "order_date": "2025-04-03T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "50.00",
+        "sku": "SKU-G",
+        "item_name": "Orphan Item",
+        "qty": "1",
+        "unit_price": "50.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 11,
+      "order_id": "ORD-1007",
+      "stage": "parse",
+      "error_code": "INVALID_TIMESTAMP",
+      "reason": "order_date is missing or sentinel value ('TBD')",
+      "raw_row": {
+        "order_id": "ORD-1007",
+        "customer_id": "CUST-07",
+        "order_date": "TBD",
+        "currency": "USD",
+        "total_amount": "75.00",
+        "sku": "SKU-H",
+        "item_name": "Pending Item",
+        "qty": "1",
+        "unit_price": "75.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 12,
+      "order_id": "ORD-1008",
+      "stage": "parse",
+      "error_code": "INVALID_TIMESTAMP",
+      "reason": "Unrecognized or invalid date/timestamp '2025-13-45'",
+      "raw_row": {
+        "order_id": "ORD-1008",
+        "customer_id": "CUST-08",
+        "order_date": "2025-13-45",
+        "currency": "USD",
+        "total_amount": "75.00",
+        "sku": "SKU-H",
+        "item_name": "Bad Date Item",
+        "qty": "1",
+        "unit_price": "75.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 13,
+      "order_id": "ORD-1009",
+      "stage": "parse",
+      "error_code": "INVALID_AMOUNT",
+      "reason": "unit_price is missing or sentinel value ('N/A')",
+      "raw_row": {
+        "order_id": "ORD-1009",
+        "customer_id": "CUST-09",
+        "order_date": "2025-04-04T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "N/A",
+        "sku": "SKU-I",
+        "item_name": "Broken Price",
+        "qty": "1",
+        "unit_price": "N/A"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 14,
+      "order_id": "ORD-1010",
+      "stage": "parse",
+      "error_code": "NEGATIVE_AMOUNT",
+      "reason": "unit_price cannot be negative ('(15.00)')",
+      "raw_row": {
+        "order_id": "ORD-1010",
+        "customer_id": "CUST-10",
+        "order_date": "2025-04-05T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "(15.00)",
+        "sku": "SKU-J",
+        "item_name": "Refund Row",
+        "qty": "1",
+        "unit_price": "(15.00)"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 15,
+      "order_id": "ORD-1011",
+      "stage": "parse",
+      "error_code": "INVALID_QUANTITY",
+      "reason": "qty must be greater than zero ('0')",
+      "raw_row": {
+        "order_id": "ORD-1011",
+        "customer_id": "CUST-11",
+        "order_date": "2025-04-06T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "0.00",
+        "sku": "SKU-K",
+        "item_name": "Zero Qty",
+        "qty": "0",
+        "unit_price": "25.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 16,
+      "order_id": "ORD-1012",
+      "stage": "parse",
+      "error_code": "MISSING_ID",
+      "reason": "sku is missing or sentinel value ('N/A')",
+      "raw_row": {
+        "order_id": "ORD-1012",
+        "customer_id": "CUST-12",
+        "order_date": "2025-04-07T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "30.00",
+        "sku": "N/A",
+        "item_name": "No SKU Item",
+        "qty": "1",
+        "unit_price": "30.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 19,
+      "order_id": "ORD-1014",
+      "stage": "parse",
+      "error_code": "NEGATIVE_AMOUNT",
+      "reason": "unit_price cannot be negative ('-20.00')",
+      "raw_row": {
+        "order_id": "ORD-1014",
+        "customer_id": "CUST-14",
+        "order_date": "2025-04-09T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "20.00",
+        "sku": "SKU-N",
+        "item_name": "Chargeback",
+        "qty": "1",
+        "unit_price": "-20.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 17,
+      "order_id": "ORD-1013",
+      "stage": "validate",
+      "error_code": "TOTAL_MISMATCH",
+      "reason": "Stated total_amount_cents (20000) does not match sum of line items (15000)",
+      "raw_row": {
+        "order_id": "ORD-1013",
+        "customer_id": "CUST-13",
+        "order_date": "2025-04-08T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "$200.00",
+        "sku": "SKU-L",
+        "item_name": "Widget X",
+        "qty": "1",
+        "unit_price": "$100.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    },
+    {
+      "row_number": 18,
+      "order_id": "ORD-1013",
+      "stage": "validate",
+      "error_code": "TOTAL_MISMATCH",
+      "reason": "Stated total_amount_cents (20000) does not match sum of line items (15000)",
+      "raw_row": {
+        "order_id": "ORD-1013",
+        "customer_id": "CUST-13",
+        "order_date": "2025-04-08T12:00:00Z",
+        "currency": "USD",
+        "total_amount": "$200.00",
+        "sku": "SKU-M",
+        "item_name": "Widget Y",
+        "qty": "1",
+        "unit_price": "$50.00"
+      },
+      "timestamp_utc": "2026-12-25T20:42:42Z"
+    }
+  ]
+}
